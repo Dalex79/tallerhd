@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clase 2: Diseño de Impacto | Digital Boost</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Montserrat:wght@300;400;700;900&family=Comic+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #111827;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+        .title-font { font-family: 'Orbitron', sans-serif; }
+        .bad-font { font-family: 'Comic Neue', cursive; }
+        
+        /* Animaciones */
+        .slide-in { animation: slideIn 0.5s ease-out forwards; }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .glow-btn:hover {
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.5);
+        }
+
+        /* Simulador de PPT */
+        .ppt-container {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav class="sticky top-0 z-50 bg-gray-900/80 backdrop-blur border-b border-pink-500/30 px-6 py-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="text-pink-400 hover:text-white transition font-bold"><i class="fas fa-chevron-left"></i> Volver</a>
+            <div class="text-xl font-bold title-font tracking-widest text-white">CLASE <span class="text-pink-500">02</span> // DISEÑO</div>
+        </div>
+    </nav>
+
+    <header class="py-16 text-center px-4 bg-[url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80')] bg-cover bg-fixed relative">
+        <div class="absolute inset-0 bg-black/70"></div>
+        <div class="relative z-10 max-w-3xl mx-auto">
+            <h1 class="text-5xl md:text-7xl font-bold mb-4 title-font text-white">NO MÁS <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-600">PPTs ABURRIDOS</span></h1>
+            <p class="text-xl text-gray-300">El diseño no es solo "que se vea bonito". Es jerarquía, psicología y hacer que tu profe no se quede dormido.</p>
+        </div>
+    </header>
+
+    <section class="py-16 max-w-6xl mx-auto px-4">
+        <h2 class="text-3xl font-bold mb-10 text-center title-font"><i class="fas fa-skull-crossbones text-red-500"></i> Crímenes de Diseño</h2>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white text-black p-6 rounded-lg transform rotate-1 hover:rotate-0 transition border-4 border-red-500">
+                <h3 class="text-2xl font-bold mb-2 bad-font text-red-600">Mucho Texto</h3>
+                <p class="text-xs text-justify leading-tight">
+                    Este es el típico error donde el estudiante copia y pega todo el párrafo de Wikipedia en la diapositiva y luego se da vuelta a leerlo tal cual, dándole la espalda al público. Nadie va a leer esto. Es aburrido, es pequeño y demuestra que no estudiaste, solo copiaste. Además, usar fuentes como Times New Roman en una presentación digital cansa la vista.
+                </p>
+                <div class="mt-4 text-center bg-red-100 text-red-800 font-bold p-2 rounded">¡CULPABLE!</div>
+            </div>
+
+            <div class="bg-yellow-300 text-blue-500 p-6 rounded-lg transform -rotate-1 hover:rotate-0 transition border-4 border-green-500">
+                <h3 class="text-2xl font-bold mb-2 bad-font">Colores Chillones</h3>
+                <p class="font-bold">¿Te duelen los ojos?</p>
+                <p>Usar fondo amarillo con letras azules o rojas brillantes hace imposible leer. El contraste debe ser agradable.</p>
+                <div class="mt-4 text-center bg-yellow-100 text-yellow-800 font-bold p-2 rounded">¡DOLOR VISUAL!</div>
+            </div>
+
+            <div class="bg-gray-800 p-6 rounded-lg border border-gray-700 hover:border-pink-500 transition">
+                <h3 class="text-xl font-bold mb-4 text-pink-400 title-font">La Solución Pro</h3>
+                <ul class="space-y-3 text-sm">
+                    <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> <strong>Menos es más:</strong> 1 idea por diapositiva.</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> <strong>Jerarquía:</strong> Títulos GRANDES, detalles chicos.</li>
+                    <li class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i> <strong>Imágenes de calidad:</strong> Nada de marcas de agua.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-gray-800 border-y border-gray-700">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4 title-font text-white">Laboratorio de Psicología del Color</h2>
+            <p class="mb-8 text-gray-400">Haz click en los colores para ver qué emoción transmiten y copia el código HEX.</p>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <button onclick="updateColor('#ef4444', 'Pasión, Urgencia, Alerta', 'text-white')" class="h-24 rounded-xl bg-red-500 hover:scale-105 transition shadow-lg shadow-red-500/50 flex items-center justify-center font-bold text-white">ROJO</button>
+                <button onclick="updateColor('#3b82f6', 'Confianza, Tecnología, Calma', 'text-white')" class="h-24 rounded-xl bg-blue-500 hover:scale-105 transition shadow-lg shadow-blue-500/50 flex items-center justify-center font-bold text-white">AZUL</button>
+                <button onclick="updateColor('#facc15', 'Energía, Felicidad, Precaución', 'text-black')" class="h-24 rounded-xl bg-yellow-400 hover:scale-105 transition shadow-lg shadow-yellow-400/50 flex items-center justify-center font-bold text-black">AMARILLO</button>
+                <button onclick="updateColor('#10b981', 'Naturaleza, Dinero, Crecimiento', 'text-white')" class="h-24 rounded-xl bg-green-500 hover:scale-105 transition shadow-lg shadow-green-500/50 flex items-center justify-center font-bold text-white">VERDE</button>
+                <button onclick="updateColor('#000000', 'Lujo, Misterio, Elegancia', 'text-white')" class="h-24 rounded-xl bg-black hover:scale-105 transition shadow-lg shadow-white/20 flex items-center justify-center font-bold text-white border border-gray-600">NEGRO</button>
+                <button onclick="updateColor('#ffffff', 'Pureza, Limpieza, Minimalismo', 'text-black')" class="h-24 rounded-xl bg-white hover:scale-105 transition shadow-lg shadow-white/50 flex items-center justify-center font-bold text-black">BLANCO</button>
+                <button onclick="updateColor('#a855f7', 'Creatividad, Magia, Realeza', 'text-white')" class="h-24 rounded-xl bg-purple-500 hover:scale-105 transition shadow-lg shadow-purple-500/50 flex items-center justify-center font-bold text-white">MORADO</button>
+                <button onclick="updateColor('#f97316', 'Diversión, Juventud, Hambre', 'text-white')" class="h-24 rounded-xl bg-orange-500 hover:scale-105 transition shadow-lg shadow-orange-500/50 flex items-center justify-center font-bold text-white">NARANJA</button>
+            </div>
+
+            <div id="color-preview" class="p-8 rounded-2xl transition-all duration-500 bg-gray-900 border border-gray-600">
+                <h3 id="preview-title" class="text-4xl font-black mb-2 uppercase text-white title-font">Título de Impacto</h3>
+                <p id="preview-desc" class="text-xl mb-4 text-gray-300">Selecciona un color arriba...</p>
+                <div class="bg-black/20 inline-block px-4 py-2 rounded text-sm font-mono" id="preview-hex">#HEXCODE</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 max-w-5xl mx-auto px-4">
+        <h2 class="text-3xl font-bold mb-2 text-center title-font">El "Glow Up" en vivo</h2>
+        <p class="text-center text-gray-400 mb-8">Mira cómo transformamos una lámina aburrida en una de alto impacto con un solo click.</p>
+        
+        <div class="flex justify-center mb-6">
+            <button onclick="toggleDesign()" class="bg-gradient-to-r from-pink-600 to-purple-600 px-8 py-3 rounded-full text-white font-bold text-lg glow-btn transition transform active:scale-95">
+                <i class="fas fa-magic mr-2"></i> ¡Aplicar Magia de Diseño!
+            </button>
+        </div>
+
+        <div id="slide-canvas" class="aspect-video w-full max-w-4xl mx-auto rounded-xl shadow-2xl overflow-hidden relative bg-white transition-all duration-700 p-8 md:p-12 flex flex-col justify-center">
+            
+            <div id="slide-content" class="text-black">
+                <h2 style="font-family: Arial, sans-serif;" class="text-3xl font-bold underline mb-4 text-center">La Primera Guerra Mundial (1914-1918)</h2>
+                <div style="font-family: 'Times New Roman', serif;" class="text-sm leading-snug">
+                    <p class="mb-2">La Primera Guerra Mundial, anteriormente llamada la Gran Guerra, fue una confrontación bélica centrada en Europa que empezó el 28 de julio de 1914 y finalizó el 11 de noviembre de 1918, cuando Alemania aceptó las condiciones del armisticio. Recibió el calificativo de «mundial» porque se vieron involucradas todas las grandes potencias industriales y militares de la época, divididas en dos alianzas. Por un lado, la Triple Alianza formada por las Potencias Centrales: el Imperio alemán y Austria-Hungría. Italia, que había sido miembro de la Triple Alianza junto a Alemania y Austria-Hungría, no se unió a las Potencias Centrales, pues Austria, en contra de los términos pactados, fue la nación agresora que desencadenó el conflicto. Por otro lado se encontraba la Triple Entente, formada por el Reino Unido, Francia y el Imperio ruso.</p>
+                </div>
+            </div>
+
+            <div id="slide-decor" class="absolute inset-0 pointer-events-none opacity-0 transition duration-700">
+                <div class="absolute top-0 right-0 w-64 h-full bg-pink-600/20 skew-x-12"></div>
+                <div class="absolute bottom-0 left-0 w-32 h-32 border-l-4 border-b-4 border-pink-500 m-8"></div>
+            </div>
+        </div>
+
+    </section>
+
+    <footer class="py-12 bg-black border-t border-gray-800 text-center px-4">
+        <h3 class="text-2xl font-bold text-white mb-4 title-font">Tu Misión de Hoy</h3>
+        <p class="text-gray-400 max-w-2xl mx-auto mb-6">Abre Canva. Elige un tema que te guste (un juego, una banda, un deporte). Crea UNA sola lámina de presentación usando: <strong>Fondo Oscuro + Título Gigante + Color de Acento Neón.</strong></p>
+        <a href="https://www.canva.com/" target="_blank" class="text-pink-500 hover:text-pink-400 font-bold underline">Ir a Canva.com <i class="fas fa-external-link-alt"></i></a>
+    </footer>
+
+    <script>
+        // 1. Lógica del Laboratorio de Color
+        function updateColor(hex, emotion, textClass) {
+            const previewBox = document.getElementById('color-preview');
+            const previewTitle = document.getElementById('preview-title');
+            const previewDesc = document.getElementById('preview-desc');
+            const previewHex = document.getElementById('preview-hex');
+
+            // Actualizar estilos
+            previewBox.style.backgroundColor = hex;
+            previewBox.className = `p-8 rounded-2xl transition-all duration-300 border border-gray-600 shadow-xl ${textClass}`; // Resetea clases y añade el color de texto correcto
+            
+            // Actualizar textos
+            previewDesc.innerText = emotion;
+            previewHex.innerText = hex;
+            
+            // Animación pequeña
+            previewTitle.style.transform = "scale(1.05)";
+            setTimeout(() => previewTitle.style.transform = "scale(1)", 200);
+        }
+
+        // 2. Lógica del Glow Up (Transformación)
+        let isCool = false;
+
+        function toggleDesign() {
+            const canvas = document.getElementById('slide-canvas');
+            const content = document.getElementById('slide-content');
+            const decor = document.getElementById('slide-decor');
+
+            if (!isCool) {
+                // TRANSFORMAR A PRO
+                // Cambiar fondo
+                canvas.className = "aspect-video w-full max-w-4xl mx-auto rounded-xl shadow-2xl shadow-pink-900/50 overflow-hidden relative bg-gray-900 transition-all duration-700 p-8 md:p-12 flex items-center";
+                
+                // Cambiar contenido HTML
+                content.innerHTML = `
+                    <div class="relative z-10 w-full grid grid-cols-2 gap-8 items-center slide-in">
+                        <div>
+                            <h2 class="text-5xl md:text-6xl font-black text-white mb-2 title-font leading-none">LA GRAN<br><span class="text-pink-500">GUERRA</span></h2>
+                            <p class="text-pink-300 font-bold text-xl mb-6 tracking-widest">1914 — 1918</p>
+                            <ul class="space-y-4 text-gray-300">
+                                <li class="flex items-center"><span class="w-2 h-2 bg-pink-500 rounded-full mr-3"></span>Conflicto bélico global centrado en Europa.</li>
+                                <li class="flex items-center"><span class="w-2 h-2 bg-pink-500 rounded-full mr-3"></span>Fin de grandes imperios.</li>
+                                <li class="flex items-center"><span class="w-2 h-2 bg-pink-500 rounded-full mr-3"></span>Triple Alianza vs Triple Entente.</li>
+                            </ul>
+                        </div>
+                        <div class="hidden md:block">
+                            <img src="https://images.unsplash.com/photo-1596525729497-652393c5979c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="rounded-lg shadow-lg filter grayscale contrast-125 hover:grayscale-0 transition duration-500 border-2 border-pink-500/50">
+                        </div>
+                    </div>
+                `;
+                
+                // Mostrar decoración
+                decor.style.opacity = "1";
+                isCool = true;
+
+            } else {
+                // VOLVER A ABURRIDO
+                canvas.className = "aspect-video w-full max-w-4xl mx-auto rounded-xl shadow-2xl overflow-hidden relative bg-white transition-all duration-700 p-8 md:p-12 flex flex-col justify-center";
+                
+                content.innerHTML = `
+                    <h2 style="font-family: Arial, sans-serif;" class="text-3xl font-bold underline mb-4 text-center text-black">La Primera Guerra Mundial (1914-1918)</h2>
+                    <div style="font-family: 'Times New Roman', serif;" class="text-sm leading-snug text-black">
+                        <p class="mb-2">La Primera Guerra Mundial, anteriormente llamada la Gran Guerra, fue una confrontación bélica centrada en Europa que empezó el 28 de julio de 1914 y finalizó el 11 de noviembre de 1918, cuando Alemania aceptó las condiciones del armisticio. Recibió el calificativo de «mundial» porque se vieron involucradas todas las grandes potencias industriales y militares de la época, divididas en dos alianzas. Por un lado, la Triple Alianza formada por las Potencias Centrales: el Imperio alemán y Austria-Hungría. Italia, que había sido miembro de la Triple Alianza junto a Alemania y Austria-Hungría, no se unió a las Potencias Centrales, pues Austria, en contra de los términos pactados, fue la nación agresora que desencadenó el conflicto. Por otro lado se encontraba la Triple Entente, formada por el Reino Unido, Francia y el Imperio ruso.</p>
+                    </div>
+                `;
+                
+                decor.style.opacity = "0";
+                isCool = false;
+            }
+        }
+    </script>
+</body>
+</html>

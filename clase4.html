@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clase 4: Ciberseguridad | Digital Boost</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Share Tech Mono', monospace;
+            background-color: #000;
+            color: #0f0;
+            overflow-x: hidden;
+        }
+        
+        /* Efecto CRT (Monitor Viejo) */
+        .crt::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 2;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+        
+        .hacker-font { font-family: 'VT323', monospace; }
+        
+        /* Input estilo Terminal */
+        .terminal-input {
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid #0f0;
+            color: #0f0;
+            font-family: 'Share Tech Mono', monospace;
+            outline: none;
+        }
+        
+        /* Animación de Peligro */
+        .shake {
+            animation: shake 0.5s;
+        }
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+
+        .scanline {
+            width: 100%;
+            height: 100px;
+            z-index: 10;
+            background: linear-gradient(0deg, rgba(0,0,0,0) 0%, rgba(0, 255, 0, 0.2) 50%, rgba(0,0,0,0) 100%);
+            opacity: 0.1;
+            position: absolute;
+            bottom: 100%;
+            animation: scanline 10s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes scanline {
+            0% { bottom: 100%; }
+            100% { bottom: -100%; }
+        }
+    </style>
+</head>
+<body class="crt relative min-h-screen pb-20">
+
+    <nav class="border-b border-green-800 p-4 sticky top-0 bg-black z-50">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="text-green-500 hover:text-white uppercase"><i class="fas fa-undo"></i> Exit System</a>
+            <div class="text-xl animate-pulse">SYSTEM_SECURE: <span class="text-red-500 font-bold">CRITICAL</span></div>
+        </div>
+    </nav>
+
+    <header class="py-16 text-center px-4 relative">
+        <div class="scanline"></div>
+        <h1 class="text-5xl md:text-8xl font-bold mb-4 hacker-font text-shadow">WHITE_HAT<span class="text-white">_PROTOCOL</span></h1>
+        <p class="text-xl max-w-2xl mx-auto text-green-300">En internet hay dos tipos de usuarios: Los que ya fueron hackeados y los que lo serán pronto. Aprende a defenderte.</p>
+    </header>
+
+    <section class="py-12 max-w-4xl mx-auto px-4 border border-green-900 bg-gray-900/50 p-8 rounded mb-16 relative overflow-hidden">
+        <div class="absolute top-2 right-4 text-xs text-green-700">MODULE: BRUTE_FORCE_SIM</div>
+        
+        <h2 class="text-3xl font-bold mb-6 text-white"><i class="fas fa-lock"></i> Test de Resistencia</h2>
+        <p class="mb-6 text-gray-400">Escribe una contraseña (o una parecida a la tuya). <br><span class="text-red-500 uppercase font-bold text-xs">Nota: Lo que escribas aquí NO se envía a internet. Es seguro.</span></p>
+
+        <div class="flex flex-col md:flex-row gap-4 mb-8">
+            <input type="text" id="pass-input" placeholder="Ingresa contraseña..." class="w-full bg-black border border-green-500 p-4 text-xl text-green-500 focus:outline-none focus:ring-2 focus:ring-green-300 font-sans" oninput="checkPassword()">
+        </div>
+
+        <div id="result-box" class="hidden">
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-gray-500 text-sm uppercase mb-2">Tiempo estimado para crackear:</h3>
+                    <div id="time-text" class="text-4xl md:text-5xl font-bold text-white mb-2">0 segundos</div>
+                    <div class="w-full bg-gray-800 h-2 rounded overflow-hidden">
+                        <div id="strength-bar" class="h-full bg-red-500 w-0 transition-all duration-500"></div>
+                    </div>
+                </div>
+                <div class="border-l border-green-900 pl-6 text-sm">
+                    <h3 class="text-gray-500 uppercase mb-2">Análisis de Vulnerabilidad:</h3>
+                    <ul class="space-y-2" id="analysis-list">
+                        </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 max-w-4xl mx-auto px-4">
+        <h2 class="text-3xl font-bold mb-8 text-center text-white"><i class="fas fa-fish"></i> Phishing Hunter: ¿Real o Fake?</h2>
+        
+        <div class="bg-gray-100 text-black rounded-lg shadow-2xl overflow-hidden max-w-lg mx-auto relative min-h-[400px]">
+            <div class="bg-blue-600 p-3 flex items-center text-white">
+                <i class="fas fa-envelope mr-2"></i> <span class="font-bold">Bandeja de Entrada</span>
+            </div>
+
+            <div id="game-content" class="p-6">
+                </div>
+
+            <div id="game-controls" class="absolute bottom-0 w-full flex border-t border-gray-300">
+                <button onclick="judge(false)" class="w-1/2 py-4 bg-red-100 hover:bg-red-200 text-red-700 font-bold transition flex flex-col items-center">
+                    <i class="fas fa-trash-alt mb-1"></i> ES ESTAFA
+                </button>
+                <button onclick="judge(true)" class="w-1/2 py-4 bg-green-100 hover:bg-green-200 text-green-700 font-bold transition flex flex-col items-center">
+                    <i class="fas fa-check-circle mb-1"></i> ES REAL
+                </button>
+            </div>
+            
+            <div id="feedback-overlay" class="absolute inset-0 bg-black/90 hidden flex-col items-center justify-center text-center p-6 z-20">
+                <div id="feedback-icon" class="text-6xl mb-4"></div>
+                <h3 id="feedback-title" class="text-2xl font-bold text-white mb-2"></h3>
+                <p id="feedback-desc" class="text-gray-300 mb-6 font-sans"></p>
+                <button onclick="nextScenario()" class="bg-green-600 hover:bg-green-500 text-white px-6 py-2 rounded uppercase font-bold tracking-widest">Siguiente <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+        
+        <div class="text-center mt-6">
+            <p class="text-xl">Score: <span id="score" class="text-white font-bold">0</span> / 5</p>
+        </div>
+    </section>
+
+    <section class="py-16 border-t border-green-900 mt-12 bg-gray-900/30">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <i class="fas fa-user-secret text-6xl text-red-500 mb-4 animate-pulse"></i>
+            <h2 class="text-3xl font-bold mb-4 text-white">La Huella Digital</h2>
+            <p class="text-lg text-gray-400 mb-8 max-w-2xl mx-auto">
+                ¿Sabías que borrar una foto no la elimina realmente? Las capturas de pantalla, los servidores de respaldo y los archivos temporales guardan todo.
+            </p>
+            <div class="bg-black border border-red-900 p-6 rounded-lg inline-block text-left max-w-md w-full">
+                <div class="text-red-500 font-bold mb-2 text-xs">Simulación de Datos Recopilados:</div>
+                <ul class="text-sm space-y-2 text-gray-400 font-sans">
+                    <li><i class="fas fa-map-marker-alt text-red-500 w-6"></i> Ubicación aproximada: Santiago, CL</li>
+                    <li><i class="fas fa-laptop text-red-500 w-6"></i> Dispositivo: <span id="device-info">Detectando...</span></li>
+                    <li><i class="fas fa-clock text-red-500 w-6"></i> Hora local: <span id="time-info">--:--</span></li>
+                    <li><i class="fas fa-camera text-red-500 w-6"></i> Datos compartidos hoy: 245 MB</li>
+                </ul>
+                <div class="mt-4 text-xs text-center text-gray-600 border-t border-gray-800 pt-2">
+                    Esto es solo lo que tu navegador dice de ti ahora mismo. Imagina lo que Google o TikTok saben tras años de uso.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center py-8 text-green-800 text-xs">
+        <p>DIGITAL BOOST // FIN DE TRANSMISIÓN</p>
+        <p>Happy Hacking (The Ethical Way)</p>
+    </footer>
+
+    <script>
+        // --- 1. Lógica Password Cracker ---
+        function checkPassword() {
+            const pass = document.getElementById('pass-input').value;
+            const resultBox = document.getElementById('result-box');
+            const timeText = document.getElementById('time-text');
+            const strengthBar = document.getElementById('strength-bar');
+            const list = document.getElementById('analysis-list');
+            
+            if(pass.length === 0) {
+                resultBox.classList.add('hidden');
+                return;
+            }
+            resultBox.classList.remove('hidden');
+
+            // Cálculo básico de entropía (Simulado para educación)
+            let score = 0;
+            let analysis = [];
+            
+            // Longitud
+            if (pass.length < 8) {
+                analysis.push('<li class="text-red-400"><i class="fas fa-times"></i> Muy corta (mínimo 8 caracteres)</li>');
+            } else {
+                score += 20;
+                analysis.push('<li class="text-green-400"><i class="fas fa-check"></i> Longitud aceptable</li>');
+            }
+
+            // Complejidad
+            if (/[A-Z]/.test(pass)) score += 20;
+            else analysis.push('<li class="text-yellow-400"><i class="fas fa-exclamation-triangle"></i> Falta mayúscula</li>');
+            
+            if (/[0-9]/.test(pass)) score += 20;
+            else analysis.push('<li class="text-yellow-400"><i class="fas fa-exclamation-triangle"></i> Faltan números</li>');
+            
+            if (/[^A-Za-z0-9]/.test(pass)) score += 20;
+            else analysis.push('<li class="text-yellow-400"><i class="fas fa-exclamation-triangle"></i> Faltan símbolos (@, #, $)</li>');
+
+            // Patrones comunes (Simulación simple)
+            if (pass.toLowerCase().includes('123') || pass.toLowerCase().includes('pass') || pass.toLowerCase().includes('qwer')) {
+                score = 10;
+                analysis.push('<li class="text-red-500 font-bold"><i class="fas fa-skull"></i> Patrón muy común detectado</li>');
+            }
+
+            // Calcular Texto de Tiempo y Color
+            let timeString = "Instantáneo";
+            let color = "bg-red-500";
+
+            if (score > 70) {
+                timeString = "400 Siglos";
+                color = "bg-green-500";
+            } else if (score > 50) {
+                timeString = "3 Semanas";
+                color = "bg-yellow-400";
+            } else if (score > 30) {
+                timeString = "5 Horas";
+                color = "bg-orange-500";
+            } else {
+                timeString = "0.02 Segundos";
+            }
+
+            timeText.innerText = timeString;
+            strengthBar.className = `h-full ${color} transition-all duration-500`;
+            strengthBar.style.width = `${score}%`;
+            list.innerHTML = analysis.join('');
+        }
+
+
+        // --- 2. Lógica Phishing Game ---
+        const scenarios = [
+            {
+                type: 'fake',
+                sender: 'soporte@bancoestado-seguro.cl',
+                subject: 'Tu CuentaRUT ha sido bloqueada',
+                body: '<p class="mb-2">Estimado cliente,</p><p>Hemos detectado un acceso inusual. Para recuperar tu clave haz click aquí inmediatamente o perderás tus fondos.</p><div class="my-4 text-center"><span class="text-blue-600 underline cursor-pointer">www.bancoestado-recuperar.cl</span></div>',
+                explanation: '¡Mira el remitente! "bancoestado-seguro.cl" NO es el sitio oficial. Además, los bancos nunca mandan links amenazando con bloquearte.'
+            },
+            {
+                type: 'real',
+                sender: 'notificaciones@google.com',
+                subject: 'Alerta de seguridad crítica',
+                body: '<p class="mb-2">Alguien conoce tu contraseña. Google bloqueó un intento de acceso a tu cuenta desde Rusia.</p><p>Revisa tu actividad reciente en el panel de seguridad oficial.</p>',
+                explanation: 'Este es real. El remitente es @google.com y no te pide hacer click en un link raro, sino que te avisa de un bloqueo.'
+            },
+            {
+                type: 'fake',
+                sender: 'instagram-verify-badge@gmail.com',
+                subject: '¡Felicidades! Verificamos tu cuenta',
+                body: '<p>Hola, somos el equipo de Instagram. Has sido seleccionado para el check azul.</p><p>Ingresa tus datos aquí:</p><button class="bg-blue-500 text-white px-4 py-2 rounded w-full mt-2">Verificar Ahora</button>',
+                explanation: '¡Falso! Instagram nunca usa correos @gmail.com. Las verificaciones ocurren dentro de la app.'
+            },
+            {
+                type: 'fake',
+                sender: 'ofertas@steam-games-free.net',
+                subject: 'Juego GTA VI Gratis (Key)',
+                body: '<p>¡Has ganado una clave beta para GTA VI!</p><p>Descarga el archivo adjunto "gta6_setup.exe" para jugar ahora.</p>',
+                explanation: '¡Peligroso! Nunca descargues archivos .exe de correos. Es virus seguro. Además, el dominio no es oficial de Rockstar o Steam.'
+            },
+            {
+                type: 'fake',
+                sender: 'tio.nacho.millonario@hotmail.com',
+                subject: 'Herencia Familiar',
+                body: '<p>Hola, soy el abogado de tu pariente lejano. Te dejó 5 millones de dólares. Solo necesito que me deposites 10 lucas para el trámite.</p>',
+                explanation: 'La clásica estafa nigeriana (o del tío rico). Si es demasiado bueno para ser verdad, es mentira.'
+            }
+        ];
+
+        let currentScenario = 0;
+        let score = 0;
+
+        function loadScenario() {
+            const data = scenarios[currentScenario];
+            const content = document.getElementById('game-content');
+            
+            content.innerHTML = `
+                <div class="border-b pb-2 mb-2">
+                    <div class="text-xs text-gray-500">De:</div>
+                    <div class="font-bold text-sm md:text-base">${data.sender}</div>
+                    <div class="text-xs text-gray-500 mt-1">Asunto:</div>
+                    <div class="font-bold text-sm md:text-base">${data.subject}</div>
+                </div>
+                <div class="font-sans text-sm bg-white p-2 rounded border border-gray-200">
+                    ${data.body}
+                </div>
+            `;
+        }
+
+        function judge(userSaysIsReal) {
+            const isActuallyReal = scenarios[currentScenario].type === 'real';
+            const feedbackOverlay = document.getElementById('feedback-overlay');
+            const icon = document.getElementById('feedback-icon');
+            const title = document.getElementById('feedback-title');
+            const desc = document.getElementById('feedback-desc');
+            
+            // Lógica de acierto
+            // Si usuario dice REAL y es REAL -> Gana
+            // Si usuario dice FAKE (false) y es FAKE (false) -> Gana (userSaysIsReal == isActuallyReal)
+            
+            if (userSaysIsReal === isActuallyReal) {
+                // Correcto
+                score++;
+                document.getElementById('score').innerText = score;
+                icon.innerHTML = '<i class="fas fa-shield-alt text-green-500"></i>';
+                title.innerText = "¡Bien Detectado!";
+                title.classList.replace('text-red-500', 'text-green-500');
+            } else {
+                // Incorrecto
+                icon.innerHTML = '<i class="fas fa-bomb text-red-500"></i>';
+                title.innerText = "¡Te hackearon!";
+                title.classList.add('text-red-500');
+            }
+            
+            desc.innerText = scenarios[currentScenario].explanation;
+            feedbackOverlay.classList.remove('hidden');
+            feedbackOverlay.classList.add('flex');
+        }
+
+        function nextScenario() {
+            document.getElementById('feedback-overlay').classList.add('hidden');
+            document.getElementById('feedback-overlay').classList.remove('flex');
+            
+            currentScenario++;
+            if (currentScenario < scenarios.length) {
+                loadScenario();
+            } else {
+                // Fin del juego
+                document.getElementById('game-content').innerHTML = `
+                    <div class="text-center py-10">
+                        <h3 class="text-2xl font-bold mb-4">¡Entrenamiento Completado!</h3>
+                        <p>Tu puntaje final: ${score} / 5</p>
+                        <p class="mt-4 text-sm text-gray-500">Recuerda: Ante la duda, nunca hagas click.</p>
+                    </div>
+                `;
+                document.getElementById('game-controls').classList.add('hidden');
+            }
+        }
+
+        // --- 3. Datos Huella Digital ---
+        document.getElementById('device-info').innerText = navigator.platform;
+        setInterval(() => {
+            const now = new Date();
+            document.getElementById('time-info').innerText = now.toLocaleTimeString();
+        }, 1000);
+
+        // Init
+        loadScenario();
+
+    </script>
+</body>
+</html>

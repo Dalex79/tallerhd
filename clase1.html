@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clase 1: IA como Copiloto | Digital Boost</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&family=Fira+Code&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* Estilos Base Cyberpunk */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #0a0a12; /* Fondo casi negro */
+            color: #e2e8f0;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(168, 85, 247, 0.1) 0%, transparent 20%);
+        }
+        h1, h2, h3, .mono-font {
+            font-family: 'Orbitron', sans-serif;
+        }
+        .code-font {
+            font-family: 'Fira Code', monospace;
+        }
+        /* Efectos de Neón */
+        .neon-border-blue {
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+            border: 1px solid rgba(59, 130, 246, 0.5);
+        }
+        .neon-border-purple {
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+            border: 1px solid rgba(168, 85, 247, 0.5);
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #3b82f6, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Animación del cursor de tipeo */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s step-start infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav class="py-4 px-6 border-b border-slate-800 bg-slate-900/50 backdrop-blur">
+        <div class="max-w-5xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="text-blue-400 hover:text-blue-300 transition"><i class="fas fa-arrow-left"></i> Volver al Home</a>
+            <div class="text-xl font-bold mono-font tracking-wider">CLASE <span class="text-blue-500">01</span> // IA</div>
+        </div>
+    </nav>
+
+    <header class="py-16 text-center px-4">
+        <h1 class="text-4xl md:text-6xl font-bold mb-4 uppercase">Tu Copiloto <span class="gradient-text">Digital</span></h1>
+        <p class="text-xl text-slate-400 max-w-2xl mx-auto">No se trata de que la IA haga tu tarea, se trata de que te ayude a pensar más rápido y mejor. Hoy aprendemos a "hablarle" a la máquina.</p>
+    </header>
+
+    <section class="py-12 max-w-5xl mx-auto px-4">
+        <h2 class="text-2xl font-bold mb-8 text-center mono-font"><i class="fas fa-bolt text-yellow-400"></i> El Input define el Output</h2>
+        
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-red-950/30 p-6 rounded-xl border border-red-900/50 opacity-75">
+                <h3 class="text-red-400 font-bold mb-2"><i class="fas fa-times-circle"></i> Prompt Aburrido (Input)</h3>
+                <div class="bg-slate-900 p-3 rounded mb-4 code-font text-sm text-slate-300">
+                    "Dime qué es la fotosíntesis."
+                </div>
+                <div class="text-slate-400 text-sm">
+                    <p><strong>Resultado de la IA:</strong> Un texto genérico estilo Wikipedia que te da sueño solo de leerlo. Cero creatividad.</p>
+                </div>
+            </div>
+
+            <div class="bg-blue-950/30 p-6 rounded-xl neon-border-blue relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-2"><i class="fas fa-star text-blue-400"></i></div>
+                <h3 class="text-blue-400 font-bold mb-2"><i class="fas fa-check-circle"></i> Prompt Pro (Input)</h3>
+                <div class="bg-slate-900 p-3 rounded mb-4 code-font text-sm text-green-400">
+                    "Eres un rapero científico famoso. Explícale la fotosíntesis a un grupo de adolescentes usando rimas y jerga chilena actual."
+                </div>
+                <div class="text-slate-300 text-sm">
+                    <strong>Resultado de la IA (Simulación):</strong>
+                    <div class="mt-2 p-3 bg-slate-800 rounded-lg border border-blue-500/30 min-h-[100px]">
+                        <span id="typing-effect" class="code-font text-blue-300 typing-cursor"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 max-w-5xl mx-auto px-4 my-12">
+        <h2 class="text-2xl font-bold mb-8 text-center mono-font">La Fórmula Secreta del Prompt</h2>
+        <div class="grid md:grid-cols-3 gap-4 text-center">
+            <div class="bg-slate-800 p-6 rounded-lg neon-border-purple">
+                <div class="text-4xl text-purple-500 mb-2"><i class="fas fa-user-astronaut"></i></div>
+                <h3 class="text-xl font-bold mb-2">1. Rol</h3>
+                <p class="text-slate-400 text-sm">¿Quién quieres que sea la IA? (Un experto, un comediante, un crítico).</p>
+            </div>
+            <div class="bg-slate-800 p-6 rounded-lg neon-border-purple">
+                <div class="text-4xl text-purple-500 mb-2"><i class="fas fa-tasks"></i></div>
+                <h3 class="text-xl font-bold mb-2">2. Tarea y Contexto</h3>
+                <p class="text-slate-400 text-sm">¿Qué debe hacer exactamente y qué detalles necesita saber?</p>
+            </div>
+            <div class="bg-slate-800 p-6 rounded-lg neon-border-purple">
+                <div class="text-4xl text-purple-500 mb-2"><i class="fas fa-file-alt"></i></div>
+                <h3 class="text-xl font-bold mb-2">3. Formato</h3>
+                <p class="text-slate-400 text-sm">¿Cómo quieres la respuesta? (Lista, tabla, poema, hilo de Twitter).</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="builder" class="py-16 bg-slate-950 border-t border-b border-slate-800">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="flex items-center justify-center mb-8">
+                 <h2 class="text-3xl font-bold mono-font text-center gradient-text mr-3">Prompt Builder 3000</h2>
+                 <i class="fas fa-robot text-3xl text-blue-500 animate-bounce"></i>
+            </div>
+           
+            <p class="text-center text-slate-400 mb-8">Ensambla tu prompt perfecto seleccionando los bloques. ¡Luego cópialo y pruébalo en tu IA favorita!</p>
+
+            <div class="bg-slate-900/80 p-6 md:p-8 rounded-2xl neon-border-blue shadow-2xl">
+                
+                <div class="grid md:grid-cols-3 gap-4 mb-6">
+                    <div>
+                        <label class="block text-blue-400 text-sm font-bold mb-2"><i class="fas fa-user-tag"></i> Define el Rol:</label>
+                        <select id="rol-select" class="w-full bg-slate-800 border border-slate-700 text-slate-200 rounded py-3 px-4 leading-tight focus:outline-none focus:bg-slate-700 focus:border-blue-500 transition">
+                            <option value="Actúa como un profesor de historia "cool" que ama los videojuegos.">Profesor Gamer de Historia</option>
+                            <option value="Eres un guionista de Netflix experto en thrillers de suspenso.">Guionista de Netflix</option>
+                            <option value="Eres un entrenador personal estricto pero motivador estilo militar.">Entrenador Personal Militar</option>
+                            <option value="Actúa como un crítico de comida callejera chilena muy exigente.">Crítico de Comida Callejera</option>
+                            <option value="Eres un asistente de estudio experto en resumir materia compleja para estudiantes de media.">Asistente de Estudio "Pro"</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-purple-400 text-sm font-bold mb-2"><i class="fas fa-bullseye"></i> Define la Tarea:</label>
+                        <select id="tarea-select" class="w-full bg-slate-800 border border-slate-700 text-slate-200 rounded py-3 px-4 leading-tight focus:outline-none focus:bg-slate-700 focus:border-purple-500 transition">
+                            <option value="Necesito que me expliques la Revolución Industrial como si fuera una saga de películas de acción.">Explicar materia como película</option>
+                            <option value="Dame 5 ideas creativas para un video de TikTok sobre cómo sobrevivir a las pruebas finales, que sean virales.">Ideas virales para TikTok</option>
+                            <option value="Crea una rutina de ejercicios de 20 minutos para hacer en la pieza sin equipo.">Rutina de ejercicios en casa</option>
+                            <option value="Escribe una historia corta de terror que ocurra dentro de un colegio chileno de noche.">Historia de terror en el colegio</option>
+                             <option value="Ayúdame a organizar mi semana de estudios para 3 pruebas difíciles (Mate, Historia, Lenguaje).">Organizar semana de pruebas</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-green-400 text-sm font-bold mb-2"><i class="fas fa-list"></i> Define el Formato:</label>
+                        <select id="formato-select" class="w-full bg-slate-800 border border-slate-700 text-slate-200 rounded py-3 px-4 leading-tight focus:outline-none focus:bg-slate-700 focus:border-green-500 transition">
+                            <option value="Usa una lista con viñetas, emojis y un tono divertido.">Lista divertida con emojis</option>
+                            <option value="El formato debe ser un diálogo entre dos personajes.">Diálogo de personajes</option>
+                            <option value="Preséntalo como una tabla comparativa fácil de leer.">Tabla comparativa</option>
+                            <option value="Escribe la respuesta en no más de 3 párrafos cortos y directos.">3 párrafos cortos</option>
+                            <option value="Usa rimas y estilo de música urbana.">Estilo música urbana</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button onclick="generateMegaPrompt()" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold py-4 px-8 rounded-lg transition transform hover:scale-[1.02] shadow-lg mb-6 mono-font tracking-widest">
+                    <i class="fas fa-cogs animate-spin-slow mr-2"></i> GENERAR PROMPT
+                </button>
+
+                <div class="relative">
+                    <label class="block text-slate-400 text-sm mb-2">Tu Prompt Final (Listo para copiar):</label>
+                    <textarea id="final-prompt-output" class="w-full h-40 bg-black/50 text-green-400 code-font p-4 rounded-lg border border-blue-500/50 focus:outline-none resize-none" readonly placeholder="Aquí aparecerá tu creación..."></textarea>
+                    <button onclick="copyToClipboard()" class="absolute bottom-4 right-4 bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 rounded text-sm transition">
+                        <i class="fas fa-copy"></i> Copiar
+                    </button>
+                    <div id="copy-success" class="absolute bottom-16 right-4 text-green-400 text-sm hidden bg-slate-900 px-2 py-1 rounded">¡Copiado!</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    
+    <footer class="py-8 text-center text-slate-500 text-sm">
+        <p class="mb-4 font-bold text-slate-300">Desafío para la casa:</p>
+        <p class="max-w-md mx-auto italic">"Usa la IA para crear el menú semanal de almuerzos de tu casa, actuando como un chef nutricionista que busca ahorrar dinero, en formato de tabla."</p>
+    </footer>
+
+
+    <script>
+        // 1. Efecto de Tipeo para la sección multimedia
+        const textToType = "¡Ya tu sábe! Escucha cabro chico, la fotosíntesis es el truco, / donde las plantas cocinan usando el sol como suuco. / Toman agua del suelo y CO2 del aire, / ¡y PUM! Sueltan oxígeno pa' que respire tu maire. / Es la magia verde, el flow de la naturaleza, / transformando luz en energía, ¡qué belleza!";
+        const typingElement = document.getElementById('typing-effect');
+        let charIndex = 0;
+
+        function typeWriter() {
+            if (charIndex < textToType.length) {
+                typingElement.textContent += textToType.charAt(charIndex);
+                charIndex++;
+                // Velocidad de tipeo variable para realismo
+                setTimeout(typeWriter, Math.random() * 50 + 30); 
+            } else {
+                 typingElement.classList.remove('typing-cursor'); // Quitar cursor al final
+            }
+        }
+
+        // Iniciar el efecto cuando la página carga (o podrías usar IntersectionObserver para cuando hacen scroll)
+        setTimeout(typeWriter, 1500); // Pequeño delay inicial
+
+
+        // 2. Lógica del Prompt Builder 3000
+        function generateMegaPrompt() {
+            const rol = document.getElementById('rol-select').value;
+            const tarea = document.getElementById('tarea-select').value;
+            const formato = document.getElementById('formato-select').value;
+
+            // Construcción del prompt final con saltos de línea para claridad
+            const finalPrompt = `${rol}\n\nTu tarea es la siguiente: ${tarea}\n\nInstrucciones de formato: ${formato}\n\n¡Sorpréndeme con el resultado!`;
+
+            const outputBox = document.getElementById('final-prompt-output');
+            outputBox.value = ""; // Limpiar
+            
+            // Efecto simple de aparición
+            outputBox.style.opacity = 0;
+            outputBox.value = finalPrompt;
+            setTimeout(() => {
+                 outputBox.style.transition = "opacity 0.5s ease-in";
+                 outputBox.style.opacity = 1;
+            }, 100);
+        }
+
+        // 3. Función Copiar al Portapapeles
+        function copyToClipboard() {
+            const copyText = document.getElementById("final-prompt-output");
+            copyText.select();
+            copyText.setSelectionRange(0, 99999); // Para móviles
+
+            navigator.clipboard.writeText(copyText.value).then(() => {
+                // Mostrar mensaje de éxito
+                const successMsg = document.getElementById("copy-success");
+                successMsg.classList.remove("hidden");
+                setTimeout(() => {
+                     successMsg.classList.add("hidden");
+                }, 2000);
+            });
+        }
+        
+        // Generar uno al cargar por defecto
+        window.onload = function() {
+            generateMegaPrompt();
+        };
+
+    </script>
+</body>
+</html>
